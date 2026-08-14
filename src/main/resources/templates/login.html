@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Đăng nhập - Social Analytics</title>
+</head>
+<body>
+<h1>Social Analytics Dashboard</h1>
+<p>Đăng nhập bằng tài khoản mạng xã hội:</p>
+<ul>
+    <li><a th:href="@{/oauth2/authorization/facebook}">Đăng nhập với Facebook</a></li>
+    <li><a th:href="@{/oauth2/authorization/twitter}">Đăng nhập với Twitter</a></li>
+</ul>
+<p th:if="${param.error}" style="color:red">Đăng nhập thất bại.</p>
+<p th:if="${param.logout}">Đã đăng xuất.</p>
+</body>
+</html>

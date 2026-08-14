@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dashboard - Social Analytics</title>
+</head>
+<body>
+<h1>Social Analytics Dashboard</h1>
+<p>Xin chào <strong th:text="${displayName}">user</strong></p>
+<p>Last updated time:
+    <span th:text="${lastUpdatedAt} ?: 'chưa có dữ liệu'">-</span>
+</p>
+
+<h2>Import danh sách bài viết</h2>
+<form action="/import-posts" method="post" enctype="multipart/form-data">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <input type="file" name="file" accept=".xlsx"/>
+    <button type="submit">Upload Excel</button>
+</form>
+
+<h2>Báo cáo</h2>
+<p><a href="/export-report">Tải báo cáo Excel</a></p>
+
+<form action="/logout" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Đăng xuất</button>
+</form>
+</body>
+</html>
